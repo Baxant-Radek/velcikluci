@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1420">
+<title>Klub Velkých kluků</title>
+<meta name="description" content="Registr členů Klubu Velkých kluků.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1420;
+    --bg-2: #0f1b2b;
+    --ivory: #f1ece2;
+    --muted: #8e9aab;
+    --gold: #c9a46a;
+    --hair: rgba(201, 164, 106, .28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #17263b 0%, transparent 60%),
+      var(--bg);
+    color: var(--ivory);
+    font: 400 16px/1.6 "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .caps {
+    font: 500 11px/1 "Inter", sans-serif;
+    letter-spacing: .38em; text-transform: uppercase; color: var(--gold);
+  }
+  .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+  /* ── Úvod ── */
+  header { min-height: 92vh; display: grid; place-items: center; text-align: center; padding: 64px 0; }
+  .crest { width: 74px; height: 74px; margin: 0 auto 40px; }
+  .crest circle, .crest path { stroke: var(--gold); fill: none; stroke-width: 1; }
+  .crest text { fill: var(--gold); font-family: "Cormorant Garamond", serif; font-size: 22px; letter-spacing: 2px; }
+  .crest .ring { stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw 2.2s .2s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400;
+    font-size: clamp(48px, 10vw, 96px); line-height: 1; margin: 22px 0 26px; letter-spacing: -.01em;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .tagline { color: var(--muted); max-width: 26em; margin: 0 auto; }
+  .scroll-hint { margin-top: 64px; display: inline-block; width: 1px; height: 56px; background: linear-gradient(var(--gold), transparent); animation: hint 2.4s ease-in-out infinite; }
+  @keyframes hint { 0%,100% { opacity: .2; transform: scaleY(.6); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
+
+  /* ── Sekce ── */
+  section { padding: 72px 0; }
+  .divider { display: flex; align-items: center; gap: 18px; margin-bottom: 44px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+  h2 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 34px; margin: 0; text-align: center; }
+
+  /* Stanovy */
+  .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; gap: 22px; max-width: 540px; margin-inline: auto; }
+  .rules li { counter-increment: r; display: grid; grid-template-columns: 40px 1fr; align-items: baseline; color: #cfd5de; }
+  .rules li::before { content: counter(r, upper-roman) "."; font-family: "Cormorant Garamond", serif; font-size: 20px; color: var(--gold); }
+
+  /* Registr */
+  .roster { list-style: none; margin: 0; padding: 0; }
+  .member {
+    display: grid; grid-template-columns: 64px 1fr auto; align-items: baseline; gap: 16px;
+    padding: 26px 4px; border-bottom: 1px solid var(--hair);
+  }
+  .member:first-child { border-top: 1px solid var(--hair); }
+  .rank { font-family: "Cormorant Garamond", serif; font-size: 22px; color: var(--gold); }
+  .name { font-family: "Cormorant Garamond", serif; font-size: clamp(26px, 4.4vw, 34px); line-height: 1.1; }
+  .race { margin-top: 6px; color: var(--muted); font-size: 13px; letter-spacing: .06em; }
+  .time { font-size: 15px; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ivory); }
+  .sample { color: #e3c75c; font-size: 10px; letter-spacing: .25em; margin-left: 10px; vertical-align: middle; }
+  .empty { text-align: center; color: var(--muted); font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 20px; padding: 18px 0; }
+
+  footer { text-align: center; padding: 80px 0 56px; color: var(--muted); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
+
+  /* Jemné odhalování */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .member.reveal { transition-delay: calc(var(--i, 0) * 120ms); }
+
+  @media (max-width: 560px) {
+    .member { grid-template-columns: 40px 1fr; row-gap: 4px; padding: 22px 0; }
+    .time { grid-column: 2; }
+    .rules li { grid-template-columns: 32px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .crest .ring { animation: none; stroke-dashoffset: 0; }
+    .scroll-hint { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div>
+    <svg class="crest" viewBox="0 0 74 74" aria-hidden="true">
+      <circle class="ring" cx="37" cy="37" r="35"/>
+      <circle cx="37" cy="37" r="30" opacity=".45"/>
+      <text x="37" y="44" text-anchor="middle">VK</text>
+    </svg>
+    <div class="caps">Est. MMXXVI</div>
+    <h1>Klub <em>Velkých</em> kluků</h1>
+    <p class="tagline">Jednou Velký kluk, navždy Velký kluk.</p>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="reveal">
+    <div class="divider"><h2>Stanovy</h2></div>
+    <ol class="rules">
+      <li>Členem se stává ten, kdo dokončí ½ Ironmana pod 5 hodin, nebo celého Ironmana.</li>
+      <li>Uznávají se výsledky od roku 2026.</li>
+      <li>Zapisují se pouze příznivci Volných radikálů.</li>
+      <li>Pořadí členů určuje datum, kdy podmínky splnili.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="divider reveal"><h2>Členové</h2></div>
+    <ol class="roster" id="roster"></ol>
+  </section>
+
+  <section>
+    <div class="divider reveal"><h2>Čestní členové</h2></div>
+    <ol class="roster" id="honorary"></ol>
+  </section>
+</main>
+
+<footer>Klub Velkých kluků</footer>
+
+<script>
+  // Nový člen = jeden řádek. Pořadí se seřadí samo podle data (a při shodě podle času).
+  const members = [
+    { name: "Radek Baxant", race: "IRONMAN Klagenfurt", date: "2026-06-14", time: "11:34:41" },
+  ];
+  const honorary = [];
+
+  const roman = n => [["X",10],["IX",9],["V",5],["IV",4],["I",1]].reduce((s,[r,v]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
+  const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
+  const toSec = t => t.split(":").reduce((a, v) => a * 60 + Number(v), 0);
+  const order = (a, b) => a.date.localeCompare(b.date) || toSec(a.time) - toSec(b.time);
+
+  function render(list, el) {
+    el.innerHTML = list.length
+      ? [...list].sort(order).map((m, i) => `
+        <li class="member reveal" style="--i:${i}">
+          <div class="rank">${roman(i + 1)}.</div>
+          <div>
+            <div class="name">${m.name}${m.sample ? '<span class="sample">UKÁZKA</span>' : ""}</div>
+            <div class="race">${m.race} · ${fmtDate(m.date)}</div>
+          </div>
+          <div class="time">${m.time}</div>
+        </li>`).join("")
+      : `<li class="empty reveal">Dosud nikdo.</li>`;
+  }
+  render(members, document.getElementById("roster"));
+  render(honorary, document.getElementById("honorary"));
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
