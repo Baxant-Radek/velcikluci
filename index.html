@@ -78,6 +78,12 @@
   .race { margin-top: 6px; color: var(--muted); font-size: 13px; letter-spacing: .06em; }
   .time { font-size: 15px; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ivory); }
   .sample { color: #e3c75c; font-size: 10px; letter-spacing: .25em; margin-left: 10px; vertical-align: middle; }
+  .honor {
+    font-family: "Cormorant Garamond", serif; font-size: clamp(24px, 4vw, 30px); line-height: 1.2;
+    text-align: center; padding: 18px 0; border-bottom: 1px solid var(--hair);
+  }
+  .honor:first-child { border-top: 1px solid var(--hair); }
+  .honor.reveal { transition-delay: calc(var(--i, 0) * 120ms); }
   .empty { text-align: center; color: var(--muted); font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 20px; padding: 18px 0; }
 
   footer { text-align: center; padding: 80px 0 56px; color: var(--muted); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
@@ -144,7 +150,12 @@
   const members = [
     { name: "Radek Baxant", race: "IRONMAN Klagenfurt", date: "2026-06-14", time: "11:34:41" },
   ];
-  const honorary = [];
+  // Čestní členové: jen jméno, řadí se abecedně podle příjmení.
+  const honorary = [
+    "Karolína Horáková",
+    "Tom Kruml",
+    "Jakub Jiřikovský",
+  ];
 
   const roman = n => [["X",10],["IX",9],["V",5],["IV",4],["I",1]].reduce((s,[r,v]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
   const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
@@ -165,7 +176,10 @@
       : `<li class="empty reveal">Dosud nikdo.</li>`;
   }
   render(members, document.getElementById("roster"));
-  render(honorary, document.getElementById("honorary"));
+  const surname = n => n.split(" ").slice(-1)[0];
+  document.getElementById("honorary").innerHTML = [...honorary]
+    .sort((a, b) => surname(a).localeCompare(surname(b), "cs") || a.localeCompare(b, "cs"))
+    .map((n, i) => `<li class="honor reveal" style="--i:${i}">${n}</li>`).join("");
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
