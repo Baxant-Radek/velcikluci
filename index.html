@@ -78,12 +78,10 @@
   .race { margin-top: 6px; color: var(--muted); font-size: 13px; letter-spacing: .06em; }
   .time { font-size: 15px; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--ivory); }
   .sample { color: #e3c75c; font-size: 10px; letter-spacing: .25em; margin-left: 10px; vertical-align: middle; }
-  .honor {
-    font-family: "Cormorant Garamond", serif; font-size: clamp(24px, 4vw, 30px); line-height: 1.2;
-    text-align: center; padding: 18px 0; border-bottom: 1px solid var(--hair);
+  .honorary {
+    margin: 0; text-align: center; color: #cfd5de;
+    font-family: "Cormorant Garamond", serif; font-size: 21px; line-height: 1.7;
   }
-  .honor:first-child { border-top: 1px solid var(--hair); }
-  .honor.reveal { transition-delay: calc(var(--i, 0) * 120ms); }
   .empty { text-align: center; color: var(--muted); font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 20px; padding: 18px 0; }
 
   footer { text-align: center; padding: 80px 0 56px; color: var(--muted); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
@@ -139,7 +137,7 @@
 
   <section>
     <div class="divider reveal"><h2>Čestní členové</h2></div>
-    <ol class="roster" id="honorary"></ol>
+    <p class="honorary reveal" id="honorary"></p>
   </section>
 </main>
 
@@ -180,9 +178,9 @@
   }
   render(members, document.getElementById("roster"));
   const surname = n => n.split(" ").slice(-1)[0];
-  document.getElementById("honorary").innerHTML = [...honorary]
+  document.getElementById("honorary").textContent = [...honorary]
     .sort((a, b) => surname(a).localeCompare(surname(b), "cs") || a.localeCompare(b, "cs"))
-    .map((n, i) => `<li class="honor reveal" style="--i:${i}">${n}</li>`).join("");
+    .join(", ");
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
